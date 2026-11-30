@@ -40,7 +40,7 @@ const login = async (req, res, next) => {
         error: 'Username and password are required.',
       });
     }
-    const user = await userModel.validatePassword(username, password);
+    const user = await userModel.validatePassword(username.trim(), password);
     if (!user) {
       return res.status(401).send({
         message: 'Invalid credentials',
