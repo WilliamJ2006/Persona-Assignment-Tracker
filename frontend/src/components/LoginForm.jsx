@@ -14,7 +14,11 @@ const LoginForm = ({ checkLoggedIn }) => {
     if (error) {
       return console.error(error);
     }
-    setMessage(data.message);
+    if (data.message || data.error) {
+      setMessage(data.message || data.error);
+      return;
+    }
+    setMessage('');
     await checkLoggedIn();
     form.reset();
   };
