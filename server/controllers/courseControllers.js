@@ -1,4 +1,5 @@
 const courseModel = require('../models/courseModel');
+const enrollmentModel = require('../models/enrollmentModel');
 
 const listCourses = async (req, res, next) => {
   try {
@@ -136,6 +137,15 @@ const updateCourse = async (req, res, next) => {
       return res
         .status(400)
         .send({ message: 'Max capacity cannot be below 0' });
+    }
+
+    if (max_capacity !== undefined && max_capacity !== null) {
+      const enrollmentCount = await enrollmentModel.countByCourse(course_id);
+      if (max_capacity < enrollmentCount) {
+        return res.status(400).send({
+          message: "Course capacity can't be below current enrollments!",
+        });
+      }
     }
 
     if (course_name) {
