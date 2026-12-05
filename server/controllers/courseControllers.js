@@ -79,7 +79,12 @@ const createCourse = async (req, res, next) => {
       });
     }
 
-    const { course_name, description, max_capacity } = req.body;
+    const { description, max_capacity } = req.body;
+    const course_name = req.body.course_name?.trim();
+
+    if (!course_name) {
+      return res.status(400).send({ message: 'Course name is required.' });
+    }
 
     if (max_capacity < 0) {
       return res
@@ -131,7 +136,14 @@ const updateCourse = async (req, res, next) => {
       });
     }
 
-    const { course_name, description, max_capacity } = req.body;
+    const { description, max_capacity } = req.body;
+    const course_name = req.body.course_name?.trim();
+
+    if (course_name === '') {
+      return res
+        .status(400)
+        .send({ message: 'Course name cannot be blank.' });
+    }
 
     if (max_capacity < 0) {
       return res
