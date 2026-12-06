@@ -92,7 +92,12 @@ const createAssignment = async (req, res, next) => {
       });
     }
 
-    const { title, description, due_date, course_id } = req.body;
+    const { description, due_date, course_id } = req.body;
+    const title = req.body.title?.trim();
+
+    if (!title) {
+      return res.status(400).send({ message: 'Assignment title is required.' });
+    }
 
     const course = await courseModel.find(course_id);
 
@@ -145,7 +150,14 @@ const updateAssignment = async (req, res, next) => {
       });
     }
 
-    const { title, description, due_date } = req.body;
+    const { description, due_date } = req.body;
+    const title = req.body.title?.trim();
+
+    if (title === '') {
+      return res
+        .status(400)
+        .send({ message: 'Assignment title cannot be blank.' });
+    }
 
     const updatedAssignment = await assignmentModel.update(
       assignment_id,
