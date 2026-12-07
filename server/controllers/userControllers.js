@@ -64,7 +64,14 @@ const updateUser = async (req, res, next) => {
       });
     }
 
-    const { password, email } = req.body;
+    const { password } = req.body;
+    const email = req.body.email?.trim();
+
+    if (email === '') {
+      return res.status(400).send({
+        message: 'Email cannot be blank.',
+      });
+    }
 
     if (!password && !email)
       return res.status(400).send({
