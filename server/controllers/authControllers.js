@@ -2,19 +2,21 @@ const userModel = require('../models/userModel');
 
 const register = async (req, res, next) => {
   try {
-    const { username, password, email, role } = req.body;
+    const { password, role } = req.body;
+    const username = req.body.username?.trim();
+    const email = req.body.email?.trim();
     if (!username || !password || !email || !role) {
       return res.status(400).send({
-        error: 'All fields are required.',
+        message: 'All fields are required.',
       });
     }
-    const existingUser = await userModel.findByUsername(username.trim());
+    const existingUser = await userModel.findByUsername(username);
     if (existingUser) {
       return res.status(409).send({
         message: 'Username already taken',
       });
     }
-    const existingEmail = await userModel.findByEmail(email.trim());
+    const existingEmail = await userModel.findByEmail(email);
     if (existingEmail) {
       return res.status(409).send({
         message: 'Email already in use',

@@ -63,6 +63,12 @@ module.exports.enrollmentsByStudent = async (student_id) => {
   return rows;
 };
 
+module.exports.countByCourse = async (course_id) => {
+  const query = `SELECT COUNT(*) AS count FROM enrollments WHERE course_id = $1`;
+  const { rows } = await pool.query(query, [course_id]);
+  return Number(rows[0].count);
+};
+
 module.exports.getCapacityInfo = async (course_id) => {
   const query = `
     SELECT

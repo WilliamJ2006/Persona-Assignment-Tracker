@@ -21,7 +21,11 @@ const RegisterForm = ({ checkLoggedIn }) => {
       values.password,
     );
     if (error) return console.error(error);
-    setMessage(data.message);
+    if (data.message) {
+      setMessage(data.message);
+      return;
+    }
+    setMessage('');
     await checkLoggedIn();
     form.reset();
   };

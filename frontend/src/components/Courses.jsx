@@ -63,7 +63,7 @@ function Courses({ user, onCoursesClick }) {
     if (!values.course_name) values.course_name = null;
     if (!values.description) values.description = null;
 
-    if (!values.max_capacity) {
+    if (form.elements.max_capacity.value === '') {
       values.max_capacity = showEdit[4];
     }
 

@@ -1,4 +1,5 @@
 const courseModel = require('../models/courseModel');
+const enrollmentModel = require('../models/enrollmentModel');
 
 const listCourses = async (req, res, next) => {
   try {
@@ -78,7 +79,12 @@ const createCourse = async (req, res, next) => {
       });
     }
 
-    const { course_name, description, max_capacity } = req.body;
+    const { description, max_capacity } = req.body;
+    const course_name = req.body.course_name?.trim();
+
+    if (!course_name) {
+      return res.status(400).send({ message: 'Course name is required.' });
+    }
 
     if (max_capacity < 0) {
       return res
@@ -130,12 +136,28 @@ const updateCourse = async (req, res, next) => {
       });
     }
 
-    const { course_name, description, max_capacity } = req.body;
+    const { description, max_capacity } = req.body;
+    const course_name = req.body.course_name?.trim();
+
+    if (course_name === '') {
+      return res
+        .status(400)
+        .send({ message: 'Course name cannot be blank.' });
+    }
 
     if (max_capacity < 0) {
       return res
         .status(400)
         .send({ message: 'Max capacity cannot be below 0' });
+    }
+
+    if (max_capacity !== undefined && max_capacity !== null) {
+      const enrollmentCount = await enrollmentModel.countByCourse(course_id);
+      if (max_capacity < enrollmentCount) {
+        return res.status(400).send({
+          message: "Course capacity can't be below current enrollments!",
+        });
+      }
     }
 
     if (course_name) {
