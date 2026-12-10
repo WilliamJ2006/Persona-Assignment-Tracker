@@ -1,5 +1,7 @@
 const userModel = require('../models/userModel');
 
+const VALID_ROLES = ['student', 'professor'];
+
 const register = async (req, res, next) => {
   try {
     const { password, role } = req.body;
@@ -8,6 +10,11 @@ const register = async (req, res, next) => {
     if (!username || !password || !email || !role) {
       return res.status(400).send({
         message: 'All fields are required.',
+      });
+    }
+    if (!VALID_ROLES.includes(role)) {
+      return res.status(400).send({
+        message: 'Role must be either student or professor.',
       });
     }
     const existingUser = await userModel.findByUsername(username);
