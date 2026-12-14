@@ -327,9 +327,11 @@ function Assignments({ user, onAssignmentsClick }) {
                   <p className="dueDate">
                     Due:{' '}
                     <strong>
-                      {new Date(
-                        `${assignment.due_date.split('T')[0]}T12:00:00`,
-                      ).toLocaleDateString()}
+                      {assignment.due_date
+                        ? new Date(
+                            `${assignment.due_date.split('T')[0]}T12:00:00`,
+                          ).toLocaleDateString()
+                        : 'No due date'}
                     </strong>
                   </p>
                 </div>
