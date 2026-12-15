@@ -198,7 +198,7 @@ function Courses({ user, onCoursesClick }) {
 
     setCourses((prev) =>
       prev.map((course) =>
-        course.course_id === courseId
+        course.course_id === courseId && !course.is_enrolled
           ? {
               ...course,
               is_enrolled: true,
@@ -235,7 +235,7 @@ function Courses({ user, onCoursesClick }) {
 
     setCourses((prev) =>
       prev.map((course) =>
-        course.course_id === courseId
+        course.course_id === courseId && course.is_enrolled
           ? {
               ...course,
               is_enrolled: false,
