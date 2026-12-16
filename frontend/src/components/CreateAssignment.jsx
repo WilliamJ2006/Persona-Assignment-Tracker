@@ -12,7 +12,7 @@ function CreateAssignment({ onCreate, professorCourses }) {
         required
       />
 
-      <input name="due_date" type="date" required />
+      <input name="due_date" type="date" aria-label="Due date" required />
 
       <select name="course_id" required defaultValue="">
         <option value="" disabled>

@@ -18,7 +18,7 @@ function EditAssignmentForm({ handleEdit, showEdit }) {
           placeholder={showEdit[3] ? showEdit[3] : 'Description'}
         />
 
-        <input name="due_date" type="date" />
+        <input name="due_date" type="date" aria-label="Due date" />
 
         <button type="submit">Save Changes</button>
       </form>
