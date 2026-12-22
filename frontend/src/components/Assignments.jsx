@@ -282,7 +282,7 @@ function Assignments({ user, onAssignmentsClick }) {
 
       <p className="assignmentsMessage">{currentMessage}</p>
 
-      {completionStatus && (
+      {completionStatus && viewMode !== 'create' && (
         <section className="completionStatus">
           <h2>Completion Status</h2>
 
