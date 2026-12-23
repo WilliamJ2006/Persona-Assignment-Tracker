@@ -22,6 +22,7 @@ function EditCourseForm({ handleEdit, showEdit }) {
         <input
           name="max_capacity"
           type="number"
+          min="0"
           aria-label="Max capacity"
           placeholder={showEdit[4] ? showEdit[4] : 'Max Capacity'}
         />
