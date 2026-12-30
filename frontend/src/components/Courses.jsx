@@ -163,6 +163,13 @@ function Courses({ user, onCoursesClick }) {
   };
 
   const handleDelete = async (courseId) => {
+    if (
+      !window.confirm(
+        'Permanently delete this course? Its assignments and enrollments will also be deleted. This cannot be undone.',
+      )
+    )
+      return;
+
     const { data, error } = await fetchDeleteCourse(courseId);
 
     if (error) {
