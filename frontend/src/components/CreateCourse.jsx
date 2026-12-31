@@ -19,6 +19,7 @@ function CreateCourse({ onCreate }) {
       <input
         name="max_capacity"
         type="number"
+        min="0"
         placeholder="Max Capacity"
         required
       />

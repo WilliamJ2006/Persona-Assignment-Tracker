@@ -104,6 +104,13 @@ function Assignments({ user, onAssignmentsClick }) {
   };
 
   const handleDelete = async (assignmentId) => {
+    if (
+      !window.confirm(
+        'Permanently delete this assignment? Its student completion records will also be deleted. This cannot be undone.',
+      )
+    )
+      return;
+
     const { data, error } = await fetchDeleteAssignment(assignmentId);
 
     if (error) {
@@ -282,7 +289,7 @@ function Assignments({ user, onAssignmentsClick }) {
 
       <p className="assignmentsMessage">{currentMessage}</p>
 
-      {completionStatus && (
+      {completionStatus && viewMode !== 'create' && (
         <section className="completionStatus">
           <h2>Completion Status</h2>
 
@@ -327,9 +334,11 @@ function Assignments({ user, onAssignmentsClick }) {
                   <p className="dueDate">
                     Due:{' '}
                     <strong>
-                      {new Date(
-                        `${assignment.due_date.split('T')[0]}T12:00:00`,
-                      ).toLocaleDateString()}
+                      {assignment.due_date
+                        ? new Date(
+                            `${assignment.due_date.split('T')[0]}T12:00:00`,
+                          ).toLocaleDateString()
+                        : 'No due date'}
                     </strong>
                   </p>
                 </div>

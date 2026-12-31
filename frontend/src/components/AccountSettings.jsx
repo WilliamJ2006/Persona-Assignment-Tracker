@@ -8,6 +8,11 @@ function AccountSettings({ user, onSettingsClick, checkLoggedIn }) {
   const [currentMessage, setMessage] = useState('');
 
   const handleClick = async () => {
+    const warning =
+      user.role === 'professor'
+        ? 'Permanently delete your account? Your courses and their assignments will also be deleted. This cannot be undone.'
+        : 'Permanently delete your account? This cannot be undone.';
+    if (!window.confirm(warning)) return;
     const { data, error } = await fetchDeleteUser(user.user_id);
     if (error) return console.error(error);
     if (data.message) setMessage(data.message);

@@ -86,6 +86,16 @@ const createCourse = async (req, res, next) => {
       return res.status(400).send({ message: 'Course name is required.' });
     }
 
+    if (
+      max_capacity === null ||
+      max_capacity === '' ||
+      !Number.isInteger(Number(max_capacity))
+    ) {
+      return res
+        .status(400)
+        .send({ message: 'Max capacity must be a whole number.' });
+    }
+
     if (max_capacity < 0) {
       return res
         .status(400)
@@ -143,6 +153,16 @@ const updateCourse = async (req, res, next) => {
       return res
         .status(400)
         .send({ message: 'Course name cannot be blank.' });
+    }
+
+    if (
+      max_capacity !== undefined &&
+      max_capacity !== null &&
+      (max_capacity === '' || !Number.isInteger(Number(max_capacity)))
+    ) {
+      return res
+        .status(400)
+        .send({ message: 'Max capacity must be a whole number.' });
     }
 
     if (max_capacity < 0) {

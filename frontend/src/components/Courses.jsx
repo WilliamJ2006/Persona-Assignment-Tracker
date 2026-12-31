@@ -163,6 +163,13 @@ function Courses({ user, onCoursesClick }) {
   };
 
   const handleDelete = async (courseId) => {
+    if (
+      !window.confirm(
+        'Permanently delete this course? Its assignments and enrollments will also be deleted. This cannot be undone.',
+      )
+    )
+      return;
+
     const { data, error } = await fetchDeleteCourse(courseId);
 
     if (error) {
@@ -198,7 +205,7 @@ function Courses({ user, onCoursesClick }) {
 
     setCourses((prev) =>
       prev.map((course) =>
-        course.course_id === courseId
+        course.course_id === courseId && !course.is_enrolled
           ? {
               ...course,
               is_enrolled: true,
@@ -235,7 +242,7 @@ function Courses({ user, onCoursesClick }) {
 
     setCourses((prev) =>
       prev.map((course) =>
-        course.course_id === courseId
+        course.course_id === courseId && course.is_enrolled
           ? {
               ...course,
               is_enrolled: false,
