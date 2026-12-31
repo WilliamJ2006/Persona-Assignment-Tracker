@@ -104,6 +104,13 @@ function Assignments({ user, onAssignmentsClick }) {
   };
 
   const handleDelete = async (assignmentId) => {
+    if (
+      !window.confirm(
+        'Permanently delete this assignment? Its student completion records will also be deleted. This cannot be undone.',
+      )
+    )
+      return;
+
     const { data, error } = await fetchDeleteAssignment(assignmentId);
 
     if (error) {
