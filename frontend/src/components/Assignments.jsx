@@ -258,7 +258,13 @@ function Assignments({ user, onAssignmentsClick }) {
   };
 
   if (showEdit[0]) {
-    return <EditAssignmentForm handleEdit={handleEdit} showEdit={showEdit} />;
+    return (
+      <EditAssignmentForm
+        handleEdit={handleEdit}
+        onCancel={() => setShowEdit([false, null, null, null, null])}
+        showEdit={showEdit}
+      />
+    );
   }
 
   return (

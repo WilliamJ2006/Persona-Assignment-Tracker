@@ -125,7 +125,13 @@ function Courses({ user, onCoursesClick }) {
   }, [viewMode]);
 
   if (showEdit[0]) {
-    return <EditCourseForm handleEdit={handleEdit} showEdit={showEdit} />;
+    return (
+      <EditCourseForm
+        handleEdit={handleEdit}
+        onCancel={() => setShowEdit([false, null, null, null, null, null])}
+        showEdit={showEdit}
+      />
+    );
   }
 
   const handleCreate = async (e) => {

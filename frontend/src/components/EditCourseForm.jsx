@@ -1,6 +1,6 @@
 import '../css/EditCoursesForm.css';
 
-function EditCourseForm({ handleEdit, showEdit }) {
+function EditCourseForm({ handleEdit, onCancel, showEdit }) {
   return (
     <main className="editCoursePage">
       <form className="courseForm" onSubmit={handleEdit}>
@@ -28,6 +28,10 @@ function EditCourseForm({ handleEdit, showEdit }) {
         />
 
         <button type="submit">Save Changes</button>
+
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
       </form>
     </main>
   );

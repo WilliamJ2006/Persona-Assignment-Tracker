@@ -1,6 +1,6 @@
 import '../css/EditAssignmentForm.css';
 
-function EditAssignmentForm({ handleEdit, showEdit }) {
+function EditAssignmentForm({ handleEdit, onCancel, showEdit }) {
   return (
     <main className="editAssignmentPage">
       <form className="assignmentForm" onSubmit={handleEdit}>
@@ -23,6 +23,10 @@ function EditAssignmentForm({ handleEdit, showEdit }) {
         <input name="due_date" type="date" aria-label="Due date" />
 
         <button type="submit">Save Changes</button>
+
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
       </form>
     </main>
   );
