@@ -582,6 +582,13 @@ form {
   text-shadow: none;
 }
 
+/* keep the 25vw / 50vh form usable on small screens */
+.register-form,
+.login-form {
+  min-width: min(280px, calc(100% - 52px));
+  min-height: min-content;
+}
+
 .register-form input,
 .register-form select,
 .login-form input,
